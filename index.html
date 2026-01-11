@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <style>
+        .container {
+            font-family: "Roboto", sans-serif;
+            width: 300px;
+            height: 310px;
+            margin: 30px 40px;
+        }
+
+        .card {
+            position: relative;
+            width: 300px;
+            padding: 20px 20px 30px 20px;
+            border: 2px solid rgba(128, 128, 128, 0.295);
+            opacity: 0;
+            animation: appear 1s ease forwards;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes BigSmall {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .discount {
+            position: absolute;
+            top: -27px;
+            left: 300px;
+            background-color: #fa0202;
+            color: white;
+            width: 35px;
+            padding: 8px 16px;
+            animation: BigSmall 3s ease-in-out infinite;
+        }
+
+        .name {
+            font-size: 30px;
+        }
+
+        @keyframes jump {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(10px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        .buy {
+            border: none;
+            background-color: #007aff;
+            color: white;
+            font-size: 16px;
+            padding: 10px 123px;
+            animation: jump 1.5s ease-in-out infinite;
+        }
+
+        .buy:hover {
+            animation-play-state: paused;
+        }
+
+        .box-holder {
+            margin: 30px 40px;
+            width: 300px;
+            height: 300px;
+        }
+
+        .box {
+            width: 100px;
+            height: 100px;
+            animation: changeColor 10s linear infinite;
+        }
+
+        @keyframes changeColor {
+            0% {
+                background-color: #fa0202;
+                transform: translate(0, 0);
+            }
+
+            25% {
+                background-color: blue;
+                transform: translate(0, 200px);
+            }
+
+            50% {
+                background-color: green;
+                transform: translate(200px, 200px);
+            }
+
+            75% {
+                background-color: yellow;
+                transform: translate(200px, 0);
+            }
+
+            100% {
+                background-color: #fa0202;
+                transform: translate(0, 0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="title">🛒 TechStore</h1>
+        <div class="card">
+            <p class="discount">-20%</p>
+            <h2 class="name">Бездротові навушники</h2>
+            <p class="price">Ціна: <b>1999 грн</b></p>
+            <button class="buy">Купити</button>
+        </div>
+    </div>
+    <div class="box-holder">
+        <div class="box"></div>
+    </div>
+</body>
+
+</html>
